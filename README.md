@@ -6,8 +6,7 @@ Exploring Full-Stack App development
 ###  About Me
 
 - Currently working at Matiks, as an SDET
-- Learning the in an outs of industry grade software development
-- Goal for this year: 
+- Learning the in an outs of industry grade software development 
 - ⚡ Fun fact: **I am more flexible than most people think I am**
 
 ---
