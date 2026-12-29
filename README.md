@@ -1,43 +1,60 @@
-# Hi, I'm Akshat Jain 👋
+<p><img src="assets/header.svg" alt="Akshat Jain, AI Engineer" width="100%"></p>
 
-Exploring Full-Stack App development
----
+I build LLM agents that have to show their sources. My current project is [GaadiGuru](https://gaadiguru-plum.vercel.app), a live research agent for buying a car in India. By day I'm an SDET at Matiks, where I build AI developer tooling and test infrastructure.
 
-###  About Me
+[LinkedIn](https://www.linkedin.com/in/akshatjain1706) · [Email](mailto:akshat17j@gmail.com)
 
-- Currently working at Matiks, as an SDET
-- Learning the in an outs of industry grade software development 
-- ⚡ Fun fact: **I am more flexible than most people think I am**
+## Projects
 
----
+### GaadiGuru: AI car-buying research agent
 
-### 🛠️ Tech Stack
- 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Go](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![React Native](https://img.shields.io/badge/React_Native-61DAFB?style=for-the-badge&logo=react&logoColor=black)
-![GraphQL](https://img.shields.io/badge/GraphQL-E10098?style=for-the-badge&logo=graphql&logoColor=white)
-![REST API](https://img.shields.io/badge/REST_API-005571?style=for-the-badge&logo=fastapi&logoColor=white)
+**[Try it live](https://gaadiguru-plum.vercel.app)** · LangGraph, Gemini, Tavily, FastAPI, PostgreSQL, Langfuse
 
----
+Ask which car to buy and get a straight answer, with a source for every fact. It covers 16 Kia and Maruti NEXA models.
 
-###  GitHub Stats
+```mermaid
+flowchart LR
+    Q([Your question]) --> R{LLM picks<br/>next step}
+    R <--> C[Read a car]
+    R <--> S[Search official sites]
+    R -->|enough facts| W[Write answer]
+    W --> V{Check against<br/>sources}
+    V -->|retry once| W
+    V -->|verified| A([Sourced answer])
+```
 
-![Akshat's GitHub stats](https://github-readme-stats.vercel.app/api?username=salamander592&show_icons=true&theme=tokyonight)
+- **Guardrails in code:** a quoted fact must appear on its source page, and numbers are checked against the sourced facts. Search is limited to official sites, and page content is treated as untrusted input.
+- **Hard cost limits:** Postgres locks enforce caps of $0.25 per question and $1 a day, plus 15 messages per visitor.
+- **Production setup:** async backend, Pydantic structured output, Langfuse tracing, 202 tests and gated CI deploys.
+- **In progress:** a 25-question eval suite.
 
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=salamander592&layout=compact&theme=tokyonight)
+## Experience
 
-![GitHub Streak](https://streak-stats.demolab.com/?user=salamander592&theme=tokyonight)
+**Matiks** · Software Development Engineer in Test · Aug 2026 – Present (intern from Apr 2026)
 
----
+- Built a Claude-based testing toolkit of curated skills for the engineering team.
+- Building programmatic solvers that play the app's games end to end.
+- Moved a 50-flow mobile test suite to DeviceCloud with CI, cutting infra spend by about 75%.
+- Built an account-seeding service and a reusable Go testkit with testcontainers.
 
-### 🌐 Connect With Me
+**Delhi Metro Rail Corporation** · Software Development Intern · May – Jul 2024
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/akshatjain1706)
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:[akshat17j@gmail.com])
+- Rebuilt the DMRC public website in a six-person team.
 
----
+## Tech stack
 
-<sub>Always code as if the guy who ends up maintaining your code will be a violent psychopath who knows where you live.</sub>
+| Area | Tools |
+| :-- | :-- |
+| **AI / ML** | LangGraph, Pydantic, Gemini, Tavily, Langfuse, Claude, scikit-learn, Pandas |
+| **Languages** | Python, TypeScript, JavaScript, Go, SQL |
+| **Backend** | FastAPI, Node.js, GraphQL, REST, SQLAlchemy, Alembic |
+| **Data** | PostgreSQL, MongoDB, Redis |
+| **Frontend and mobile** | React, React Native, Expo |
+| **Cloud and CI** | Docker, Vercel, Render, GitHub Actions |
+| **Testing** | testcontainers, Maestro, BrowserStack, DeviceCloud, Postman |
+
+## Education
+
+**BTech, Computer Science and Engineering (AI/ML)** · Bennett University · 2022 – 2026
+
+Certifications: Introduction to TensorFlow for AI, ML and Deep Learning (DeepLearning.AI), Exploratory Data Analysis for Machine Learning (IBM), Data Structures (UC San Diego)
