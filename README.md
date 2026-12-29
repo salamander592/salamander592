@@ -12,16 +12,7 @@ I build LLM agents that have to show their sources. My current project is [Gaadi
 
 Ask which car to buy and get a straight answer, with a source for every fact. It covers 16 Kia and Maruti NEXA models.
 
-```mermaid
-flowchart LR
-    Q([Your question]) --> R{LLM picks<br/>next step}
-    R <--> C[Read a car]
-    R <--> S[Search official sites]
-    R -->|enough facts| W[Write answer]
-    W --> V{Check against<br/>sources}
-    V -->|retry once| W
-    V -->|verified| A([Sourced answer])
-```
+<p><img src="assets/gaadiguru-agent.svg" alt="The LLM reads cars and searches official sites until it has enough facts, writes an answer, then checks it against the sources, with one retry" width="100%"></p>
 
 - **Guardrails in code:** a quoted fact must appear on its source page, and numbers are checked against the sourced facts. Search is limited to official sites, and page content is treated as untrusted input.
 - **Hard cost limits:** Postgres locks enforce caps of $0.25 per question and $1 a day, plus 15 messages per visitor.
